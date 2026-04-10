@@ -4,8 +4,8 @@ on:
     branches: [master ]
   pull_request:
     branches: [master ]
-    schedule:
-      - cron: "0 7 * * *" # Runs every day at 7 am in the morning
+  schedule:
+    - cron: "0 7 * * *" # Runs every day at 7 am in the morning
 jobs:
   test:
     timeout-minutes: 60
@@ -31,8 +31,8 @@ jobs:
         API_PASSWORD: ${{ secrets.API_PASSWORD }}
 
     - name: Upload Playwright HTML report
-        uses: actions/upload-artifact@v4
-        if: always() # Upload the report even if the tests fail
+      uses: actions/upload-artifact@v4
+      if: always() # Upload the report even if the tests fail
       with:
         name: playwright-report
         path: playwright-report/

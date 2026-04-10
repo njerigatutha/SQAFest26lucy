@@ -23,19 +23,19 @@ test.describe('products', () => {
     }
     const createNewProduct = await postCreateProduct(request, token, productData);
     const newProductRes = await createNewProduct.json();
-    console.log('created product',newProductRes);
+    console.log('created product', newProductRes);
     productId = newProductRes.id;
     expect(createNewProduct.status()).toBe(201);
-    
+
   });
   test('Update Product', async ({ request }) => {
+    productId = 194;
     const updateProductData = {
-      title: 'Google Pixel 8 Pro'      
+      title: 'Google Pixel 8 Pro'
     };
-    const updateNewProduct = await postCreateProduct(request, token, productId,updateProductData);
+    const updateNewProduct = await postCreateProduct(request, token, productId, updateProductData);
     const newProductRes = await updateNewProduct.json();
-    productId = newProductRes.id;
-    console.log('updated product',newProductRes);
+    console.log('updated product', newProductRes);
     expect(updateNewProduct.status()).toBe(200);
   });
 });
